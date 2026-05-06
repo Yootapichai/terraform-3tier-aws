@@ -15,13 +15,15 @@ data "aws_ami" "ubuntu" {
 }
 
 resource "aws_instance" "ec2_instance" {
+  count = 2
+
   ami           = data.aws_ami.ubuntu.id
   instance_type = "t3.nano"
   vpc_security_group_ids = [ aws_security_group.app-sg.id ]
-  subnet_id = module.vpc.private_subnets[0]
+  subnet_id = module.vpc.private_subnets[count.index]
   associate_public_ip_address = false
 
   tags = {
-    Name = "web-server"
+    Name = "web-server-${count.index + 1}"
   }
 }
