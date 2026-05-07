@@ -22,6 +22,8 @@ resource "aws_instance" "ec2_instance" {
   vpc_security_group_ids      = [aws_security_group.app-sg.id]
   subnet_id                   = module.vpc.private_subnets[count.index]
   associate_public_ip_address = false
+  
+  iam_instance_profile = aws_iam_instance_profile.app_ssm_profile.name
 
   user_data                   = file("./scripts/user_data.sh")
   user_data_replace_on_change = true
