@@ -17,11 +17,14 @@ data "aws_ami" "ubuntu" {
 resource "aws_instance" "ec2_instance" {
   count = 2
 
-  ami           = data.aws_ami.ubuntu.id
-  instance_type = "t3.nano"
-  vpc_security_group_ids = [ aws_security_group.app-sg.id ]
-  subnet_id = module.vpc.private_subnets[count.index]
+  ami                         = data.aws_ami.ubuntu.id
+  instance_type               = "t3.nano"
+  vpc_security_group_ids      = [aws_security_group.app-sg.id]
+  subnet_id                   = module.vpc.private_subnets[count.index]
   associate_public_ip_address = false
+
+  user_data                   = file("./scripts/user_data.sh")
+  user_data_replace_on_change = true
 
   tags = {
     Name = "web-server-${count.index + 1}"
