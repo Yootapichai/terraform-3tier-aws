@@ -47,12 +47,10 @@ resource "aws_vpc_security_group_ingress_rule" "app_allow_http_from_alb" {
   to_port                      = 80
 }
 
-resource "aws_vpc_security_group_egress_rule" "app_allow_http_to_db" {
-  security_group_id            = aws_security_group.app-sg.id
-  referenced_security_group_id = aws_security_group.db-sg.id
-  from_port                    = 5432
-  ip_protocol                  = "tcp"
-  to_port                      = 5432
+resource "aws_vpc_security_group_egress_rule" "app_allow_tcp_out" {
+  security_group_id = aws_security_group.app-sg.id
+  cidr_ipv4         = "0.0.0.0/0"
+  ip_protocol       = -1
 }
 
 # ---
