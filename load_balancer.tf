@@ -6,7 +6,7 @@ resource "aws_lb" "app_load_balancer" {
   load_balancer_type = "application"
   security_groups    = [aws_security_group.alb-sg.id]
 
-  subnets            = module.vpc.public_subnets  # return เป็น list ของ subnets id อยู่แล้ว
+  subnets = module.vpc.public_subnets # return เป็น list ของ subnets id อยู่แล้ว
   # subnets            = [for subnet in module.vpc.public_subnets : subnet]
 
   enable_deletion_protection = false
